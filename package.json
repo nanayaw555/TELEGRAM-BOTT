@@ -1,0 +1,12 @@
+{
+  "name": "nova-local-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local chat bot website with animated CSS wallpapers",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

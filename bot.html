@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>Nova Bot — Live Wallpapers</title>
+<style>
+:root{--bg:#080b18;--panel:rgba(15,20,42,.78);--line:rgba(255,255,255,.12);--text:#f4f6ff;--muted:#aab2d0;--accent:#8b7cff;--cyan:#4de2df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.wallpaper{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 20% 20%,#462477 0,transparent 35%),radial-gradient(circle at 80% 75%,#075b78 0,transparent 38%),linear-gradient(135deg,#090b1d,#15102c 55%,#061a2a);transition:background 0.6s}
+.wallpaper:before,.wallpaper:after{content:"";position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(65px);opacity:.42;animation:drift 16s ease-in-out infinite alternate;background:linear-gradient(135deg,#8d4dff,#16d9d2)}
+.wallpaper:before{top:-22vw;left:-10vw}.wallpaper:after{right:-18vw;bottom:-28vw;animation-delay:-8s;background:linear-gradient(135deg,#ff4ea1,#4778ff)}
+@keyframes drift{to{transform:translate(14vw,12vh) scale(1.25)}}
+body[data-wall="aurora"] .wallpaper{background:linear-gradient(130deg,#071c2a,#153c49,#261a45)}
+body[data-wall="sunset"] .wallpaper{background:linear-gradient(135deg,#39154b,#d34d68 52%,#f6a35c)}
+body[data-wall="matrix"] .wallpaper{background:repeating-linear-gradient(90deg,#06180e 0 2px,#0a2818 2px 4px);}.body{}
+body[data-wall="ocean"] .wallpaper{background:linear-gradient(145deg,#021b3a,#006b83,#14b8a6)}
+body[data-wall="galaxy"] .wallpaper{background:radial-gradient(ellipse at 25% 30%,#6936a8,transparent 35%),radial-gradient(ellipse at 80% 70%,#124b83,transparent 40%),#080719}
+body[data-wall="matrix"] .wallpaper:before{background:repeating-linear-gradient(0deg,transparent 0 18px,#31ff8a 19px 20px);filter:blur(2px);opacity:.18}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);background:rgba(5,8,22,.42);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.3px}.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--cyan));box-shadow:0 5px 25px #7464ff55;font-size:20px}
+.status{color:#9ff6cf;font-size:12px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#52e6a5;box-shadow:0 0 12px #52e6a5}
+main{width:min(1160px,92vw);margin:34px auto 70px}.hero{text-align:center;margin:24px auto 34px;max-width:700px}.eyebrow{color:#b7b0ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:10px 0;background:linear-gradient(90deg,#fff,#c6c2ff,#75f2e8);background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:22px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:23px;backdrop-filter:blur(20px);box-shadow:0 18px 60px #0004;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:16px;margin:0}.sub{font-size:12px;color:var(--muted)}
+.chat-area{height:390px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}.msg{display:flex;gap:9px;max-width:88%;align-items:flex-end}.msg.user{align-self:flex-end;flex-direction:row-reverse}.bubble{padding:11px 14px;border:1px solid var(--line);border-radius:16px 16px 16px 5px;background:#ffffff0c;color:#edf0ff;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:linear-gradient(135deg,#6759d8,#397fbc);border:0;border-radius:16px 16px 5px 16px}.mini{width:29px;height:29px;flex:0 0 29px;border-radius:10px;display:grid;place-items:center;background:#8b7cff33;font-size:15px}
+.composer{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}input{min-width:0;flex:1;border:1px solid var(--line);border-radius:13px;background:#05091699;color:white;padding:13px 14px;outline:none}input:focus{border-color:#8b7cff}button{border:0;border-radius:13px;padding:0 18px;background:linear-gradient(135deg,#8978ff,#35c9ce);color:#07101d;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:wait}
+.typing{display:flex;gap:4px;padding:13px}.typing i{width:6px;height:6px;border-radius:50%;background:#c4bdff;animation:blink .8s infinite alternate}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}@keyframes blink{to{opacity:.25;transform:translateY(-4px)}}
+.wall-list{padding:17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wall-card{height:116px;border-radius:15px;position:relative;overflow:hidden;border:1px solid #ffffff30;cursor:pointer;transition:.2s;display:flex;align-items:flex-end;padding:11px;font-weight:800;text-shadow:0 2px 8px #000;isolation:isolate}.wall-card:after{content:"";position:absolute;inset:-30%;z-index:-1;animation:wallmove 8s ease-in-out infinite alternate;filter:blur(1px)}.wall-card:hover{transform:translateY(-3px);border-color:#fff}.wall-card.active{outline:2px solid #8e85ff;outline-offset:2px}
+@keyframes wallmove{to{transform:translate(15%,12%) rotate(20deg) scale(1.3)}}
+.w-aurora{background:linear-gradient(135deg,#062b38,#184c52,#38255c)}.w-aurora:after{background:radial-gradient(circle,#7affda,#3474d4,transparent 65%)}
+.w-sunset{background:linear-gradient(135deg,#47174c,#ce4967,#f6ad63)}.w-sunset:after{background:radial-gradient(circle,#ffe18a,#ff6b82,transparent 65%)}
+.w-galaxy{background:linear-gradient(135deg,#090820,#35205e,#102e57)}.w-galaxy:after{background:radial-gradient(circle,#c27aff,#5c65ff,transparent 65%)}
+.w-ocean{background:linear-gradient(135deg,#031b42,#007c94,#15b9a7)}.w-ocean:after{background:radial-gradient(ellipse,#75fff0,#0873bc,transparent 65%)}
+.w-matrix{background:repeating-linear-gradient(90deg,#06180e 0 5px,#0b3a20 5px 7px)}.w-matrix:after{background:repeating-linear-gradient(0deg,transparent 0 13px,#42ff8d 14px 15px);opacity:.5}
+.w-neon{background:linear-gradient(135deg,#130c35,#4c1b66,#102d5a)}.w-neon:after{background:radial-gradient(circle,#ff5bdf,#5e6bff,transparent 65%)}
+.hint{padding:0 18px 17px;color:var(--muted);font-size:12px}.footer{text-align:center;color:#929bb9;font-size:12px;margin-top:24px}
+.bot-float{position:fixed;right:22px;bottom:20px;width:68px;height:68px;border-radius:23px;background:linear-gradient(135deg,#8b7cff,#36d8d1);box-shadow:0 12px 35px #5144d988;display:grid;place-items:center;font-size:31px;z-index:4;animation:bob 3s ease-in-out infinite;cursor:pointer;border:1px solid #ffffff80}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.chat-area{height:350px}main{margin-top:20px}.hero{margin-top:15px}header{padding:13px 16px}.bot-float{width:56px;height:56px;right:14px;bottom:14px;border-radius:19px}}
+</style>
+</head>
+<body data-wall="galaxy">
+<div class="wallpaper"></div>
+<header><div class="brand"><div class="logo">✦</div> NOVA BOT</div><div class="status"><span class="dot"></span> LOCAL BOT ONLINE</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Your personal digital companion</div><h1>Meet your new AI-style buddy.</h1><p>A lively chat bot with animated live wallpapers. Runs from your own local knowledge — no external API key.</p></section>
+<div class="layout">
+<section class="panel">
+ <div class="panel-head"><div><h2>💬 Chat with Nova</h2><div class="sub">Ask something or say hello</div></div><span class="sub">● Ready</span></div>
+ <div class="chat-area" id="chat"><div class="msg"><div class="mini">✦</div><div class="bubble">Hey there! I'm Nova. 😊 Ask me something, or choose a live wallpaper!</div></div></div>
+ <form class="composer" id="chatForm"><input id="message" autocomplete="off" placeholder="Type a message..." maxlength="500" aria-label="Message"><button id="send" type="submit">Send ➤</button></form>
+</section>
+<section class="panel">
+ <div class="panel-head"><div><h2>🌌 Live wallpapers</h2><div class="sub">Choose an animated background</div></div><span class="sub">6 themes</span></div>
+ <div class="wall-list" id="wallList">
+  <div class="wall-card w-galaxy active" data-wall="galaxy">Galaxy</div><div class="wall-card w-aurora" data-wall="aurora">Aurora</div>
+  <div class="wall-card w-sunset" data-wall="sunset">Sunset</div><div class="wall-card w-ocean" data-wall="ocean">Deep Ocean</div>
+  <div class="wall-card w-matrix" data-wall="matrix">Matrix</div><div class="wall-card w-neon" data-wall="neon">Neon Dream</div>
+ </div><div class="hint">These are CSS animated wallpapers, not downloaded video files. They animate while this page is open.</div>
+</section>
+</div>
+<div class="footer">Nova Bot · Local knowledge · No third-party AI API</div>
+</main>
+<button class="bot-float" id="botOrb" aria-label="Focus chat" title="Chat with Nova">🤖</button>
+<script>
+const chat=document.getElementById('chat'), form=document.getElementById('chatForm'), input=document.getElementById('message'), send=document.getElementById('send');
+let knowledge=[];
+async function loadKnowledge(){try{const r=await fetch('/knowledge.json');if(!r.ok)throw Error('missing');knowledge=await r.json()}catch(e){knowledge=[]}}
+function addMessage(text,who){const row=document.createElement('div');row.className='msg '+(who==='user'?'user':'');const avatar=document.createElement('div');avatar.className='mini';avatar.textContent=who==='user'?'🙂':'✦';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;if(who==='user'){row.append(bubble,avatar)}else{row.append(avatar,bubble)}chat.append(row);chat.scrollTop=chat.scrollHeight}
+function localReply(message){const m=message.toLowerCase().trim();if(!m)return 'Type a message and I will do my best to help.';const greetings=['hello','hi','hey','good morning','good afternoon','good evening'];if(greetings.some(x=>m===x||m.startsWith(x+' ')))return 'Hello! 👋 Great to see you. What would you like to talk about?';if(m.includes('your name'))return "I'm Nova, your local website bot.";if(m.includes('wallpaper'))return 'You can choose one of the six animated wallpapers in the Live Wallpapers panel. 🌌';if(m.includes('time'))return 'I cannot read a live clock yet, but your device shows the current time.';if(m.includes('help'))return 'I can chat using my local knowledge, greet you, and help you change the animated wallpaper. Try asking: “What is your name?”';if(m.includes('thank'))return "You're welcome! 😊";if(m.includes('bye'))return 'See you later! Come back anytime. 👋';for(const item of knowledge){const keys=(item.keywords||[]).map(x=>x.toLowerCase());if(keys.some(k=>m.includes(k)))return item.answer;}return "I don't know that one yet. My knowledge is stored locally in knowledge.json, so you can add more questions and answers to teach me."}
+form.addEventListener('submit',async e=>{e.preventDefault();const msg=input.value.trim();if(!msg)return;addMessage(msg,'user');input.value='';send.disabled=true;const typing=document.createElement('div');typing.className='msg';typing.innerHTML='<div class="mini">✦</div><div class="bubble typing"><i></i><i></i><i></i></div>';chat.append(typing);chat.scrollTop=chat.scrollHeight;await new Promise(r=>setTimeout(r,550));typing.remove();let reply;try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})});if(r.ok){const data=await r.json();reply=data.reply}}catch(e){}addMessage(reply||localReply(msg),'bot');send.disabled=false;input.focus()});
+document.getElementById('wallList').addEventListener('click',e=>{const card=e.target.closest('[data-wall]');if(!card)return;document.body.dataset.wall=card.dataset.wall;document.querySelectorAll('.wall-card').forEach(x=>x.classList.toggle('active',x===card))});
+document.getElementById('botOrb').addEventListener('click',()=>{input.focus();document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'center'})});
+loadKnowledge();
+</script>
+</body>
+</html>
